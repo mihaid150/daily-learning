@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700">
+  <rect width="1200" height="700" fill="#111827"/>
+  <style>.t{font-family:Segoe UI,Arial;fill:#f9fafb}.s{font-family:Segoe UI,Arial;fill:#cbd5e1}.box{fill:#1f2937;stroke:#60a5fa;stroke-width:3}.edge{fill:#172554;stroke:#38bdf8;stroke-width:3}.client{fill:#052e16;stroke:#4ade80;stroke-width:2}.arrow{stroke:#fbbf24;stroke-width:4;marker-end:url(#a)}.local{stroke:#a7f3d0;stroke-width:3;marker-end:url(#g)}</style>
+  <defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#fbbf24"/></marker><marker id="g" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#a7f3d0"/></marker></defs>
+  <text x="600" y="45" text-anchor="middle" class="t" font-size="30" font-weight="700">HierFAVG: two aggregation clocks</text>
+  <rect x="450" y="80" width="300" height="90" rx="18" class="box"/><text x="600" y="120" text-anchor="middle" class="t" font-size="25">Cloud model w</text><text x="600" y="150" text-anchor="middle" class="s" font-size="18">aggregate every κ₁κ₂ local steps</text>
+  <rect x="150" y="275" width="300" height="90" rx="18" class="edge"/><text x="300" y="315" text-anchor="middle" class="t" font-size="24">Edge / fog 1</text><text x="300" y="345" text-anchor="middle" class="s" font-size="18">regional weighted average</text>
+  <rect x="750" y="275" width="300" height="90" rx="18" class="edge"/><text x="900" y="315" text-anchor="middle" class="t" font-size="24">Edge / fog 2</text><text x="900" y="345" text-anchor="middle" class="s" font-size="18">regional weighted average</text>
+  <line x1="525" y1="170" x2="350" y2="275" class="arrow"/><line x1="675" y1="170" x2="850" y2="275" class="arrow"/>
+  <text x="600" y="238" text-anchor="middle" class="s" font-size="19">expensive cloud synchronization after κ₂ edge aggregations</text>
+  <g><rect x="65" y="510" width="200" height="75" rx="14" class="client"/><text x="165" y="553" text-anchor="middle" class="t" font-size="21">Client 1</text><rect x="335" y="510" width="200" height="75" rx="14" class="client"/><text x="435" y="553" text-anchor="middle" class="t" font-size="21">Client 2</text><rect x="665" y="510" width="200" height="75" rx="14" class="client"/><text x="765" y="553" text-anchor="middle" class="t" font-size="21">Client 3</text><rect x="935" y="510" width="200" height="75" rx="14" class="client"/><text x="1035" y="553" text-anchor="middle" class="t" font-size="21">Client 4</text></g>
+  <line x1="165" y1="510" x2="265" y2="365" class="local"/><line x1="435" y1="510" x2="335" y2="365" class="local"/><line x1="765" y1="510" x2="865" y2="365" class="local"/><line x1="1035" y1="510" x2="935" y2="365" class="local"/>
+  <text x="600" y="455" text-anchor="middle" class="s" font-size="19">cheap client–edge synchronization every κ₁ local steps</text>
+  <text x="600" y="645" text-anchor="middle" class="t" font-size="22">Smaller κ₁ controls client drift; larger κ₂ saves WAN traffic only when regional models do not diverge too far.</text>
+</svg>

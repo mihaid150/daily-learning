@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="620" viewBox="0 0 1100 620">
+  <defs>
+    <style>
+      .title { font: 700 28px Arial, sans-serif; fill: #17324d; }
+      .subtitle { font: 16px Arial, sans-serif; fill: #536b80; }
+      .label { font: 700 18px Arial, sans-serif; fill: #17324d; }
+      .text { font: 15px Arial, sans-serif; fill: #17324d; }
+      .small { font: 13px Arial, sans-serif; fill: #536b80; }
+      .server { fill: #ffd166; stroke: #17324d; stroke-width: 2.5; }
+      .client { fill: #b8e0d2; stroke: #17324d; stroke-width: 2.2; }
+      .partial { fill: #f7cad0; stroke: #17324d; stroke-width: 2.2; }
+      .aggregate { fill: #e7eef5; stroke: #17324d; stroke-width: 2.2; stroke-dasharray: 7 4; }
+      .arrow { stroke: #17324d; stroke-width: 2.4; fill: none; marker-end: url(#arrowhead); }
+      .spring { stroke: #cc5a71; stroke-width: 3; fill: none; }
+    </style>
+    <marker id="arrowhead" markerWidth="12" markerHeight="8" refX="10" refY="4" orient="auto">
+      <polygon points="0 0, 12 4, 0 8" fill="#17324d" />
+    </marker>
+  </defs>
+
+  <rect width="1100" height="620" fill="#fbfcfe" />
+  <text x="550" y="38" text-anchor="middle" class="title">FedProx: Variable Local Work with a Global-Model Tether</text>
+  <text x="550" y="64" text-anchor="middle" class="subtitle">Reconstructed from Algorithm 2 and Equation 2; not an original paper figure</text>
+
+  <rect x="420" y="90" width="260" height="88" rx="18" class="server" />
+  <text x="550" y="122" text-anchor="middle" class="label">Central server</text>
+  <text x="550" y="150" text-anchor="middle" class="text">broadcast global model w_t</text>
+
+  <path d="M 475 178 L 210 258" class="arrow" />
+  <path d="M 550 178 L 550 258" class="arrow" />
+  <path d="M 625 178 L 890 258" class="arrow" />
+
+  <rect x="70" y="260" width="280" height="180" rx="18" class="client" />
+  <text x="210" y="292" text-anchor="middle" class="label">Client A: fast</text>
+  <text x="210" y="320" text-anchor="middle" class="text">20 local epochs</text>
+  <text x="210" y="350" text-anchor="middle" class="small">local objective F_A(w)</text>
+  <path d="M 125 390 L 145 374 L 165 406 L 185 374 L 205 406 L 225 374 L 245 406 L 265 374 L 285 390" class="spring" />
+  <text x="210" y="425" text-anchor="middle" class="small">anchor: (mu/2)||w - w_t||^2</text>
+
+  <rect x="410" y="260" width="280" height="180" rx="18" class="partial" />
+  <text x="550" y="292" text-anchor="middle" class="label">Client B: constrained</text>
+  <text x="550" y="320" text-anchor="middle" class="text">7 local epochs (partial)</text>
+  <text x="550" y="350" text-anchor="middle" class="small">local objective F_B(w)</text>
+  <path d="M 465 390 L 485 374 L 505 406 L 525 374 L 545 406 L 565 374 L 585 406 L 605 374 L 625 390" class="spring" />
+  <text x="550" y="425" text-anchor="middle" class="small">same anchor, different inexactness gamma_B^t</text>
+
+  <rect x="750" y="260" width="280" height="180" rx="18" class="partial" />
+  <text x="890" y="292" text-anchor="middle" class="label">Client C: intermittent</text>
+  <text x="890" y="320" text-anchor="middle" class="text">3 local epochs (partial)</text>
+  <text x="890" y="350" text-anchor="middle" class="small">local objective F_C(w)</text>
+  <path d="M 805 390 L 825 374 L 845 406 L 865 374 L 885 406 L 905 374 L 925 406 L 945 374 L 965 390" class="spring" />
+  <text x="890" y="425" text-anchor="middle" class="small">partial update retained, not automatically dropped</text>
+
+  <path d="M 210 440 L 435 504" class="arrow" />
+  <path d="M 550 440 L 550 500" class="arrow" />
+  <path d="M 890 440 L 665 504" class="arrow" />
+
+  <rect x="325" y="500" width="450" height="82" rx="18" class="aggregate" />
+  <text x="550" y="532" text-anchor="middle" class="label">Aggregate returned client models</text>
+  <text x="550" y="560" text-anchor="middle" class="text">w_(t+1) = average of partial, proximally controlled solutions</text>
+
+  <text x="88" y="604" class="small">Systems lever: allow unequal work</text>
+  <text x="782" y="604" class="small">Optimization lever: limit client drift</text>
+</svg>
+

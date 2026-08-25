@@ -1,0 +1,7 @@
+{
+  "citationExportPath": "08 Automation/Exports/Zotero/daily-ml-literature.bib",
+  "literatureNoteTitleTemplate": "@{{citekey}} - {{title}}",
+  "literatureNoteFolder": "09 Inbox/Zotero Literature Notes",
+  "literatureNoteContentTemplate": "---\ntype: zotero-citation-import\ncitekey: {{citekey}}\ntitle: {{title}}\nauthors: {{authorString}}\nyear: {{year}}\ndoi: {{DOI}}\nzotero_uri: {{zoteroSelectURI}}\nstatus: imported\n---\n\n# Reference\n\n- Citation key: `{{citekey}}`\n- Authors: {{authorString}}\n- Venue: {{containerTitle}}\n- Year: {{year}}\n- DOI: {{DOI}}\n- Zotero URI: {{zoteroSelectURI}}\n\n# Abstract\n\n{{abstract}}\n\n# Distillation Target\n\nMove durable understanding into `01 Papers/` after review.\n",
+  "markdownCitationTemplate": "[@{{citekey}}]"
+}

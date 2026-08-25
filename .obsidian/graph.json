@@ -1,0 +1,65 @@
+{
+  "collapse-filter": false,
+  "search": "(path:\"01 Papers\" OR path:\"02 Concepts\" OR path:\"03 Architectures\" OR path:\"04 Methods\" OR path:\"05 Datasets and Metrics\" OR path:\"06 Research Ideas\") -file:README",
+  "showTags": false,
+  "showAttachments": false,
+  "hideUnresolved": true,
+  "showOrphans": true,
+  "collapse-color-groups": false,
+  "colorGroups": [
+    {
+      "query": "path:\"01 Papers\"",
+      "color": {
+        "a": 1,
+        "rgb": 15037299
+      }
+    },
+    {
+      "query": "path:\"02 Concepts\"",
+      "color": {
+        "a": 1,
+        "rgb": 6600182
+      }
+    },
+    {
+      "query": "path:\"03 Architectures\"",
+      "color": {
+        "a": 1,
+        "rgb": 16758605
+      }
+    },
+    {
+      "query": "path:\"04 Methods\"",
+      "color": {
+        "a": 1,
+        "rgb": 8505220
+      }
+    },
+    {
+      "query": "path:\"05 Datasets and Metrics\"",
+      "color": {
+        "a": 1,
+        "rgb": 12216520
+      }
+    },
+    {
+      "query": "path:\"06 Research Ideas\"",
+      "color": {
+        "a": 1,
+        "rgb": 15753874
+      }
+    }
+  ],
+  "collapse-display": false,
+  "showArrow": true,
+  "textFadeMultiplier": -0.7,
+  "nodeSizeMultiplier": 1.26642411642412,
+  "lineSizeMultiplier": 1,
+  "collapse-forces": false,
+  "centerStrength": 0.321205821205821,
+  "repelStrength": 12.1621621621622,
+  "linkStrength": 1,
+  "linkDistance": 224,
+  "scale": 0.41751757294460556,
+  "close": true
+}

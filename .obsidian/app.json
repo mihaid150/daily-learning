@@ -1,0 +1,10 @@
+{
+  "alwaysUpdateLinks": true,
+  "attachmentFolderPath": "99 Assets/Attachments",
+  "newFileLocation": "current",
+  "promptDelete": false,
+  "readableLineLength": true,
+  "showLineNumber": true,
+  "trashOption": "local",
+  "useMarkdownLinks": true
+}

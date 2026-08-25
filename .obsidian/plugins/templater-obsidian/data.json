@@ -1,0 +1,52 @@
+{
+  "data_version": 2,
+  "command_timeout": 5,
+  "templates_folder": "90 Templates/Templater",
+  "templates_pairs": [],
+  "trigger_on_file_creation_mode": "folder",
+  "auto_jump_to_cursor": true,
+  "jump_to_cursor_after_file_name": true,
+  "shell_path": "",
+  "user_scripts_folder": "08 Automation/Templater Scripts",
+  "folder_templates": [
+    {
+      "folder": "01 Papers",
+      "template": "90 Templates/Templater/Paper Note.md"
+    },
+    {
+      "folder": "02 Concepts",
+      "template": "90 Templates/Templater/Concept Note.md"
+    },
+    {
+      "folder": "03 Architectures",
+      "template": "90 Templates/Templater/Architecture Note.md"
+    },
+    {
+      "folder": "04 Methods",
+      "template": "90 Templates/Templater/Method Note.md"
+    },
+    {
+      "folder": "06 Research Ideas",
+      "template": "90 Templates/Templater/Research Idea.md"
+    },
+    {
+      "folder": "07 Reviews",
+      "template": "90 Templates/Templater/Weekly Review.md"
+    },
+    {
+      "folder": "10 Flashcards",
+      "template": "90 Templates/Templater/Flashcard Source.md"
+    }
+  ],
+  "file_templates": [],
+  "syntax_highlighting": true,
+  "syntax_highlighting_mobile": false,
+  "enabled_templates_hotkeys": [],
+  "startup_templates": [],
+  "intellisense_render": "1",
+  "ignore_folders_on_creation": [
+    {
+      "folder": "09 Inbox"
+    }
+  ]
+}

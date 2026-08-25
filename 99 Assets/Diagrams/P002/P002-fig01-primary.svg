@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420">
+  <defs>
+    <style>
+      .title { font: 700 26px Arial, sans-serif; fill: #143642; }
+      .label { font: 600 18px Arial, sans-serif; fill: #143642; }
+      .text { font: 15px Arial, sans-serif; fill: #143642; }
+      .server { fill: #f4d35e; stroke: #143642; stroke-width: 2.5; }
+      .client { fill: #9fd3c7; stroke: #143642; stroke-width: 2.5; }
+      .step { fill: #eef6f2; stroke: #143642; stroke-width: 2; stroke-dasharray: 6 4; }
+      .arrow { stroke: #143642; stroke-width: 2.5; fill: none; marker-end: url(#arrowhead); }
+      .muted { fill: #5b747c; }
+    </style>
+    <marker id="arrowhead" markerWidth="12" markerHeight="8" refX="10" refY="4" orient="auto">
+      <polygon points="0 0, 12 4, 0 8" fill="#143642" />
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="420" fill="#f8fbfa" />
+  <text x="480" y="38" text-anchor="middle" class="title">FedAvg Round Structure</text>
+
+  <rect x="390" y="74" width="180" height="74" rx="16" class="server" />
+  <text x="480" y="103" text-anchor="middle" class="label">Server</text>
+  <text x="480" y="128" text-anchor="middle" class="text">Global model w_t</text>
+
+  <rect x="80" y="218" width="220" height="108" rx="16" class="client" />
+  <text x="190" y="248" text-anchor="middle" class="label">Client k1</text>
+  <text x="190" y="274" text-anchor="middle" class="text">Local data P_k1</text>
+  <text x="190" y="298" text-anchor="middle" class="text">E epochs, batch size B</text>
+
+  <rect x="370" y="218" width="220" height="108" rx="16" class="client" />
+  <text x="480" y="248" text-anchor="middle" class="label">Client k2</text>
+  <text x="480" y="274" text-anchor="middle" class="text">Local data P_k2</text>
+  <text x="480" y="298" text-anchor="middle" class="text">E epochs, batch size B</text>
+
+  <rect x="660" y="218" width="220" height="108" rx="16" class="client" />
+  <text x="770" y="248" text-anchor="middle" class="label">Client k3</text>
+  <text x="770" y="274" text-anchor="middle" class="text">Local data P_k3</text>
+  <text x="770" y="298" text-anchor="middle" class="text">E epochs, batch size B</text>
+
+  <path d="M 445 148 L 250 214" class="arrow" />
+  <path d="M 480 148 L 480 214" class="arrow" />
+  <path d="M 515 148 L 710 214" class="arrow" />
+
+  <text x="255" y="176" class="text muted">broadcast w_t</text>
+  <text x="498" y="184" class="text muted">broadcast w_t</text>
+  <text x="648" y="176" class="text muted">broadcast w_t</text>
+
+  <path d="M 190 218 L 430 148" class="arrow" />
+  <path d="M 480 218 L 480 148" class="arrow" />
+  <path d="M 770 218 L 530 148" class="arrow" />
+
+  <text x="228" y="194" class="text muted">return w_(t+1)^k1</text>
+  <text x="498" y="206" class="text muted">return w_(t+1)^k2</text>
+  <text x="620" y="194" class="text muted">return w_(t+1)^k3</text>
+
+  <rect x="280" y="340" width="400" height="48" rx="12" class="step" />
+  <text x="480" y="369" text-anchor="middle" class="text">
+    Aggregate with data-size weights: w_(t+1) = sum (n_k / n_S) * w_(t+1)^k
+  </text>
+</svg>

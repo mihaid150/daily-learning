@@ -1,0 +1,17 @@
+{
+  "globalFilter": "#task",
+  "removeGlobalFilter": false,
+  "globalQuery": "path does not include \"DailyLearn_Chat_Transcript.md\"",
+  "setCreatedDate": true,
+  "setDoneDate": true,
+  "setCancelledDate": true,
+  "useFilenameAsScheduledDate": false,
+  "filenameAsScheduledDateFormat": "YYYY-MM-DD",
+  "filenameAsDateFolders": [],
+  "recurrenceOnNextLine": true,
+  "removeScheduledDateOnRecurrence": false,
+  "autoSuggestInEditor": true,
+  "autoSuggestMinMatch": 1,
+  "autoSuggestMaxItems": 8,
+  "provideAccessKeys": true
+}

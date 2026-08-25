@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="880" viewBox="0 0 1400 880" role="img" aria-labelledby="title desc">
+  <title id="title">Transformer architecture overview</title>
+  <desc id="desc">A locally reconstructed overview of the Transformer encoder-decoder architecture showing embeddings, positional encodings, encoder stack, decoder stack, and output generation.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#2d3748"/>
+    </marker>
+    <style>
+      .bg { fill: #f7fafc; }
+      .panel { fill: #ffffff; stroke: #cbd5e0; stroke-width: 2; rx: 18; ry: 18; }
+      .title { font: 700 28px 'Segoe UI', Arial, sans-serif; fill: #1a202c; }
+      .subtitle { font: 600 18px 'Segoe UI', Arial, sans-serif; fill: #2d3748; }
+      .label { font: 600 16px 'Segoe UI', Arial, sans-serif; fill: #1a202c; }
+      .small { font: 500 14px 'Segoe UI', Arial, sans-serif; fill: #4a5568; }
+      .blockText { font: 600 15px 'Segoe UI', Arial, sans-serif; fill: #1a202c; text-anchor: middle; dominant-baseline: middle; }
+      .accentA { fill: #dbeafe; stroke: #60a5fa; stroke-width: 2; rx: 14; ry: 14; }
+      .accentB { fill: #dcfce7; stroke: #34d399; stroke-width: 2; rx: 14; ry: 14; }
+      .accentC { fill: #fef3c7; stroke: #f59e0b; stroke-width: 2; rx: 14; ry: 14; }
+      .accentD { fill: #fee2e2; stroke: #f87171; stroke-width: 2; rx: 14; ry: 14; }
+      .accentE { fill: #ede9fe; stroke: #8b5cf6; stroke-width: 2; rx: 14; ry: 14; }
+      .accentF { fill: #e0f2fe; stroke: #0ea5e9; stroke-width: 2; rx: 14; ry: 14; }
+      .stack { fill: none; stroke: #94a3b8; stroke-width: 2; stroke-dasharray: 6 6; rx: 18; ry: 18; }
+      .flow { stroke: #2d3748; stroke-width: 3; fill: none; marker-end: url(#arrow); }
+      .soft { stroke: #718096; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+      .guide { stroke: #a0aec0; stroke-width: 2; fill: none; stroke-dasharray: 8 6; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1400" height="880"/>
+  <text class="title" x="700" y="55" text-anchor="middle">Transformer Encoder-Decoder Overview</text>
+  <text class="small" x="700" y="85" text-anchor="middle">Local SVG reconstruction for vault display; not the original paper figure</text>
+
+  <rect class="panel" x="70" y="120" width="560" height="660"/>
+  <rect class="panel" x="770" y="120" width="560" height="660"/>
+  <text class="subtitle" x="350" y="160" text-anchor="middle">Encoder</text>
+  <text class="subtitle" x="1050" y="160" text-anchor="middle">Decoder</text>
+
+  <rect class="accentC" x="180" y="690" width="340" height="52"/>
+  <text class="blockText" x="350" y="716">Input Tokens</text>
+  <rect class="accentA" x="180" y="620" width="340" height="52"/>
+  <text class="blockText" x="350" y="646">Input Embedding</text>
+  <rect class="accentE" x="180" y="550" width="340" height="52"/>
+  <text class="blockText" x="350" y="576">Add Positional Encoding</text>
+
+  <rect class="stack" x="135" y="210" width="430" height="300"/>
+  <text class="small" x="350" y="235" text-anchor="middle">N repeated encoder layers</text>
+  <rect class="accentF" x="180" y="260" width="340" height="62"/>
+  <text class="blockText" x="350" y="291">Multi-Head Self-Attention</text>
+  <rect class="accentB" x="180" y="352" width="340" height="62"/>
+  <text class="blockText" x="350" y="383">Feed-Forward Network</text>
+  <text class="small" x="350" y="445" text-anchor="middle">Residual connections + layer normalization around each sublayer</text>
+
+  <rect class="accentD" x="900" y="690" width="300" height="52"/>
+  <text class="blockText" x="1050" y="716">Output Tokens (shifted right)</text>
+  <rect class="accentA" x="900" y="620" width="300" height="52"/>
+  <text class="blockText" x="1050" y="646">Output Embedding</text>
+  <rect class="accentE" x="900" y="550" width="300" height="52"/>
+  <text class="blockText" x="1050" y="576">Add Positional Encoding</text>
+
+  <rect class="stack" x="845" y="210" width="410" height="300"/>
+  <text class="small" x="1050" y="235" text-anchor="middle">N repeated decoder layers</text>
+  <rect class="accentD" x="900" y="250" width="300" height="56"/>
+  <text class="blockText" x="1050" y="278">Masked Self-Attention</text>
+  <rect class="accentF" x="900" y="332" width="300" height="56"/>
+  <text class="blockText" x="1050" y="360">Encoder-Decoder Attention</text>
+  <rect class="accentB" x="900" y="414" width="300" height="56"/>
+  <text class="blockText" x="1050" y="442">Feed-Forward Network</text>
+  <text class="small" x="1050" y="488" text-anchor="middle">Residual connections + layer normalization around each sublayer</text>
+
+  <rect class="accentC" x="910" y="155" width="280" height="40"/>
+  <text class="blockText" x="1050" y="175">Linear Projection + Softmax</text>
+
+  <path class="flow" d="M350 690 L350 672"/>
+  <path class="flow" d="M350 620 L350 602"/>
+  <path class="flow" d="M350 550 L350 510"/>
+  <path class="flow" d="M350 510 L350 470"/>
+  <path class="flow" d="M350 414 L350 352"/>
+  <path class="flow" d="M350 322 L350 260"/>
+
+  <path class="flow" d="M1050 690 L1050 672"/>
+  <path class="flow" d="M1050 620 L1050 602"/>
+  <path class="flow" d="M1050 550 L1050 510"/>
+  <path class="flow" d="M1050 470 L1050 414"/>
+  <path class="flow" d="M1050 388 L1050 332"/>
+  <path class="flow" d="M1050 306 L1050 250"/>
+  <path class="flow" d="M1050 210 L1050 195"/>
+
+  <path class="guide" d="M520 291 C640 291, 760 291, 900 360"/>
+  <text class="small" x="698" y="272" text-anchor="middle">Encoder representations consumed by decoder cross-attention</text>
+
+  <path class="soft" d="M840 576 C760 576, 670 576, 540 576"/>
+  <text class="small" x="690" y="610" text-anchor="middle">Both sides use explicit positional information</text>
+
+  <rect class="panel" x="430" y="790" width="540" height="58"/>
+  <text class="label" x="700" y="818" text-anchor="middle">Core claim: replace recurrence with attention while preserving sequence-to-sequence generation</text>
+  <text class="small" x="700" y="838" text-anchor="middle">Main computational trade-off: more parallelism, but quadratic attention cost with sequence length</text>
+</svg>

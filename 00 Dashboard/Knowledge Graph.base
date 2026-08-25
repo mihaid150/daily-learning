@@ -1,0 +1,196 @@
+filters:
+  and:
+    - file.ext == "md"
+    - type != null
+    - type != "index"
+formulas:
+  inbound: file.backlinks.length
+  outbound: file.links.length
+  degree: file.backlinks.length + file.links.length
+  updated: file.mtime.relative()
+properties:
+  file.name:
+    displayName: Node
+  type:
+    displayName: Type
+  status:
+    displayName: Status
+  review_priority:
+    displayName: Review priority
+  formula.inbound:
+    displayName: Inbound
+  formula.outbound:
+    displayName: Outbound
+  formula.degree:
+    displayName: Connections
+  formula.updated:
+    displayName: Updated
+  requires:
+    displayName: Requires
+  required_by:
+    displayName: Required by
+  introduces:
+    displayName: Introduces
+  introduced_by:
+    displayName: Introduced by
+  extends:
+    displayName: Extends
+  extended_by:
+    displayName: Extended by
+  addresses:
+    displayName: Addresses
+  addressed_by:
+    displayName: Addressed by
+  uses:
+    displayName: Uses
+  used_by:
+    displayName: Used by
+  motivates:
+    displayName: Motivates
+  motivated_by:
+    displayName: Motivated by
+  contrasts_with:
+    displayName: Contrasts with
+  related_to:
+    displayName: Related to
+views:
+  - type: table
+    name: All knowledge
+    groupBy:
+      property: type
+      direction: ASC
+    order:
+      - file.name
+      - type
+      - status
+      - review_priority
+      - formula.inbound
+      - formula.outbound
+      - formula.degree
+      - formula.updated
+  - type: table
+    name: Papers
+    filters:
+      and:
+        - type == "paper"
+    order:
+      - file.name
+      - year
+      - venue
+      - status
+      - topics
+      - extends
+      - introduces
+      - uses
+      - formula.degree
+  - type: table
+    name: Concepts
+    filters:
+      and:
+        - type == "concept"
+    order:
+      - file.name
+      - status
+      - review_priority
+      - requires
+      - addresses
+      - related_to
+      - formula.inbound
+      - formula.degree
+  - type: table
+    name: Architectures and methods
+    filters:
+      or:
+        - type == "architecture"
+        - type == "method"
+    groupBy:
+      property: type
+      direction: ASC
+    order:
+      - file.name
+      - status
+      - requires
+      - extends
+      - addresses
+      - uses
+      - formula.degree
+  - type: table
+    name: Dependency explorer
+    order:
+      - file.name
+      - type
+      - requires
+      - required_by
+      - formula.inbound
+      - formula.outbound
+      - formula.degree
+  - type: table
+    name: Scientific lineage
+    order:
+      - file.name
+      - type
+      - introduces
+      - introduced_by
+      - extends
+      - extended_by
+      - formula.degree
+  - type: table
+    name: Problem and solution
+    order:
+      - file.name
+      - type
+      - addresses
+      - addressed_by
+      - uses
+      - used_by
+      - formula.degree
+  - type: table
+    name: Research frontier
+    filters:
+      and:
+        - type == "research-idea"
+    order:
+      - file.name
+      - status
+      - review_priority
+      - motivated_by
+      - requires
+      - uses
+      - related_to
+      - formula.degree
+  - type: table
+    name: Needs review
+    filters:
+      or:
+        - review_priority == "high"
+        - status == "seed"
+    order:
+      - file.name
+      - type
+      - status
+      - review_priority
+      - formula.inbound
+      - formula.degree
+  - type: table
+    name: Bridge nodes
+    filters:
+      and:
+        - formula.inbound >= 2
+        - formula.outbound >= 2
+    order:
+      - file.name
+      - type
+      - formula.inbound
+      - formula.outbound
+      - formula.degree
+      - related_to
+  - type: table
+    name: Orphans
+    filters:
+      and:
+        - formula.degree == 0
+    order:
+      - file.name
+      - type
+      - status
+      - review_priority

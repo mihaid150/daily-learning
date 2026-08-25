@@ -1,0 +1,299 @@
+vault_name: "Daily ML Literature"
+workflow_version: 3
+
+codex_automation:
+  former_id: "daily-ml-paper-learning-vault"
+  project_path: "C:/PersonalWork/DailyLearning"
+  status: "REMOVED"
+  execution_mode: "first-two-project-interactions"
+  trigger_source: "AGENTS.md"
+
+daily_paper:
+  schedule:
+    mode: "first-two-project-interactions"
+    timezone: "Europe/Bucharest"
+    target_is_per_local_date: true
+    daily_paper_target: 2
+    one_paper_per_task: true
+    state_note: "00 Dashboard/Today's Lesson.md"
+    completion_fields:
+      - "date"
+      - "daily_target"
+      - "completed_count"
+      - "paper_1"
+      - "lesson_1"
+      - "paper_2"
+      - "lesson_2"
+    lock_file: "08 Automation/daily-lesson-run.lock.md"
+    stale_lock_after_hours: 6
+  note_id_format: "P%03d"
+  note_folder: "01 Papers"
+  dashboard_note: "00 Dashboard/Learning Dashboard.md"
+  queue_note: "00 Dashboard/Paper Queue.md"
+  progress_note: "00 Dashboard/Progress Log.md"
+  statuses:
+    queued: "queued"
+    active: "lesson-created"
+    review_ready: "in-review"
+    reviewed: "reviewed"
+    complete: "complete"
+
+reviews:
+  weekly:
+    day_of_week: "Sunday"
+    local_time: "18:00"
+    note_folder: "07 Reviews"
+    note_template: "90 Templates/Weekly Review Template.md"
+  monthly:
+    day_rule: "last-day-of-month"
+    local_time: "19:00"
+    note_folder: "07 Reviews"
+    note_template: "90 Templates/Monthly Review Template.md"
+  paper_review_offsets_days:
+    - 1
+    - 7
+    - 30
+
+presentation:
+  vault_template: "90 Templates/Paper Note Template.md"
+  conversation_template: "90 Templates/Daily Lesson Conversation Template.md"
+  lesson_folder: "11 Daily Lessons"
+  lesson_filename_template: "{paper_id} - {short_title} - Lesson.md"
+  lesson_files_are_self_contained: true
+  today_lesson_note: "00 Dashboard/Today's Lesson.md"
+  delivery_standard: "08 Automation/Daily Lesson Delivery Standard.md"
+  conversation_delivery:
+    required: true
+    render_full_lesson: true
+    path_only_report_forbidden: true
+    show_vault_handoff_after_lesson: true
+    reveal_answer_key_in_initial_lesson: false
+    wait_for_mihai_answers: true
+  required_sections:
+    - "Central idea"
+    - "Problem"
+    - "Context"
+    - "Research gap"
+    - "Proposed solution"
+    - "Architecture"
+    - "Figures and Diagrams"
+    - "Core equations"
+    - "Experimental setup"
+    - "Results"
+    - "Limitations"
+    - "Connections"
+    - "Assessment"
+    - "Review schedule"
+  diagram_policy:
+    required: true
+    min_primary_diagrams: 1
+    max_recommended_diagrams: 3
+    prefer_original_figure_if_available: true
+    preferred_sources_in_order:
+      - "cropped-original-from-official-paper-pdf"
+      - "direct-hyperlink-to-official-figure-or-pdf"
+      - "clearly-labeled-local-reconstruction"
+      - "latex-equation-blocks-for-math-only"
+    avoid:
+      - "generic-mermaid-summary-diagrams"
+      - "generic-or-unrelated-web-images"
+      - "diagramless-architecture-sections"
+    provenance_required: true
+    caption_required: true
+    asset_folder_template: "99 Assets/Diagrams/{paper_id}"
+    embed_style: "obsidian-wikilink"
+    file_naming:
+      - "{paper_id}-fig01-original-architecture.png"
+      - "{paper_id}-fig02-original-results.png"
+      - "{paper_id}-fig03-reconstructed-detail.svg"
+    latex_policy:
+      use_for:
+        - "equations"
+        - "tensor-shape-derivations"
+        - "short algorithm blocks"
+      do_not_assume_renderable_for:
+        - "full TikZ architecture figures in plain Obsidian"
+    figure_note_requirements:
+      - "State whether the figure is original, cropped, or reconstructed."
+      - "Hyperlink the primary source beside the figure."
+      - "Verify the caption against the rendered original PDF page."
+      - "Explain what the figure should teach, not only what it shows."
+  lesson_quality_bar:
+    learning_objectives_required: true
+    worked_example_required: true
+    mihai_interest_example_required: true
+    explain_key_hyperparameter_tradeoffs: true
+    supported_vs_unsupported_claims_required: true
+    primary_literature_connections_required: true
+    terse_checklist_does_not_count_as_full: true
+
+storage:
+  daily_lessons_root: "11 Daily Lessons"
+  diagram_root: "99 Assets/Diagrams"
+  attachments_root: "99 Assets/Attachments"
+  excalidraw_root: "99 Assets/Excalidraw"
+  zotero_inbox: "09 Inbox/Zotero Literature Notes"
+  readwise_inbox: "09 Inbox/Readwise"
+  flashcards_root: "10 Flashcards"
+
+obsidian:
+  core_templates_folder: "90 Templates"
+  templater_templates_folder: "90 Templates/Templater"
+  attachment_folder: "99 Assets/Attachments"
+  core_plugins_expected:
+    - "templates"
+    - "properties"
+    - "bookmarks"
+    - "graph"
+    - "backlink"
+    - "global-search"
+  community_plugins_expected:
+    - "dataview"
+    - "templater-obsidian"
+    - "obsidian-tasks-plugin"
+    - "obsidian-excalidraw-plugin"
+    - "obsidian-zotero-desktop-connector"
+    - "obsidian-citation-plugin"
+    - "readwise-official"
+    - "flashcards-obsidian"
+    - "breadcrumbs"
+    - "smart-connections"
+
+knowledge_graph:
+  schema_version: 1
+  schema_note: "08 Automation/Knowledge Graph Schema.md"
+  dashboard_note: "00 Dashboard/Knowledge Graph Dashboard.md"
+  base_file: "00 Dashboard/Knowledge Graph.base"
+  strongly_typed: true
+  require_existing_link_targets: true
+  node_folders:
+    - "01 Papers"
+    - "02 Concepts"
+    - "03 Architectures"
+    - "04 Methods"
+    - "05 Datasets and Metrics"
+    - "06 Research Ideas"
+  allowed_node_types:
+    - "paper"
+    - "concept"
+    - "architecture"
+    - "method"
+    - "dataset-metric"
+    - "research-idea"
+  edge_fields:
+    - "requires"
+    - "required_by"
+    - "introduces"
+    - "introduced_by"
+    - "extends"
+    - "extended_by"
+    - "addresses"
+    - "addressed_by"
+    - "uses"
+    - "used_by"
+    - "motivates"
+    - "motivated_by"
+    - "contrasts_with"
+    - "related_to"
+  discovery_policy:
+    smart_connections_is_suggestive_only: true
+    verify_before_promoting_to_typed_edge: true
+
+integrations:
+  zotero:
+    required: true
+    plugin_id: "obsidian-zotero-desktop-connector"
+    citations_plugin_id: "obsidian-citation-plugin"
+    owns:
+      - "PDF library"
+      - "bibliographic metadata"
+      - "annotation source"
+    required_note_fields:
+      - "zotero_key"
+      - "doi"
+    bibliography_export_path: "08 Automation/Exports/Zotero/daily-ml-literature.bib"
+    note_import_folder: "09 Inbox/Zotero Literature Notes"
+  readwise:
+    required: false
+    plugin_id: "readwise-official"
+    default_mode: "manual-sync"
+    allowed_role:
+      - "highlights inbox"
+      - "resurfacing layer"
+    note_import_folder: "09 Inbox/Readwise"
+  anki:
+    required: false
+    plugin_id: "flashcards-obsidian"
+    default_mode: "manual-after-assessment"
+    allowed_role:
+      - "atomic recall"
+      - "equations and definitions"
+    deck_name: "Daily ML Literature"
+    default_tag: "daily-ml-literature"
+  dataview:
+    plugin_id: "dataview"
+    dashboard_notes:
+      - "00 Dashboard/Literature Database.md"
+      - "00 Dashboard/Review Queue.md"
+  templater:
+    plugin_id: "templater-obsidian"
+    template_folder: "90 Templates/Templater"
+    user_scripts_folder: "08 Automation/Templater Scripts"
+  tasks:
+    plugin_id: "obsidian-tasks-plugin"
+    global_filter: "#task"
+    dashboard_note: "00 Dashboard/Task Board.md"
+  excalidraw:
+    plugin_id: "obsidian-excalidraw-plugin"
+    working_folder: "99 Assets/Excalidraw"
+  plugin_policy:
+    max_overlapping_plugins_per_job: 1
+    preferred_jobs:
+      - "template execution"
+      - "Zotero import"
+      - "dashboard queries"
+      - "flashcard export"
+
+scripts:
+  new_paper_note: "08 Automation/New-PaperNote.ps1"
+  validate_vault: "08 Automation/Validate-Vault.ps1"
+
+automation_notes:
+  - "Fetch the paper from an official proceedings, publisher, or arXiv source and inspect its PDF before choosing a diagram."
+  - "Prefer storing a visually verified crop of an original paper figure under the paper-specific diagram folder."
+  - "If extraction is unavailable, hyperlink the official figure or PDF location; do not use a generic web image."
+  - "Use a faithful reconstructed SVG only when the paper lacks a suitable original or a supplemental teaching view is needed."
+  - "Do not claim a reconstructed diagram is the original paper figure."
+  - "Keep exactly one current paper on the dashboard and only a short visible queue."
+  - "Run the validator after structural edits and before weekly or monthly reviews."
+  - "Plugin-imported notes in 09 Inbox are staging material, not canonical paper notes."
+
+validation:
+  require_one_daily_lesson_per_paper: true
+  lesson_filename_uses_short_title: true
+  queued_required_sections:
+    - "Central idea"
+    - "Context"
+    - "Connections"
+  active_required_sections:
+    - "Central idea"
+    - "Problem"
+    - "Context"
+    - "Research gap"
+    - "Proposed solution"
+    - "Architecture"
+    - "Figures and Diagrams"
+    - "Core equations"
+    - "Experimental setup"
+    - "Results"
+    - "What the results demonstrate"
+    - "What the results do not demonstrate"
+    - "Assumptions"
+    - "Limitations"
+    - "My understanding"
+    - "Misconceptions corrected"
+    - "Connections"
+    - "Open questions"
+    - "Applied relevance"
+    - "Assessment"
+    - "Review schedule"

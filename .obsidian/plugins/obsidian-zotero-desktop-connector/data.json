@@ -1,0 +1,36 @@
+{
+  "database": "Zotero",
+  "noteImportFolder": "09 Inbox/Zotero Literature Notes",
+  "pdfExportImageDPI": 144,
+  "pdfExportImageFormat": "png",
+  "pdfExportImageQuality": 90,
+  "citeFormats": [
+    {
+      "name": "Insert wiki citation",
+      "format": "template",
+      "template": "[[@{{citekey}}]]"
+    },
+    {
+      "name": "Insert pandoc citation",
+      "format": "template",
+      "template": "[@{{citekey}}]"
+    }
+  ],
+  "exportFormats": [
+    {
+      "name": "Import literature note",
+      "outputPathTemplate": "09 Inbox/Zotero Literature Notes/{{citekey}}.md",
+      "imageOutputPathTemplate": "99 Assets/Attachments/Zotero/{{citekey}}/",
+      "imageBaseNameTemplate": "annotation",
+      "templatePath": "90 Templates/Zotero Import Template.md"
+    }
+  ],
+  "citeSuggestTemplate": "[[@{{citekey}}]]",
+  "openNoteAfterImport": true,
+  "whichNotesToOpenAfterImport": "first-imported-note",
+  "shouldConcat": true,
+  "pdfExportImageOCR": false,
+  "pdfExportImageOCRLang": "eng",
+  "pdfExportImageTesseractPath": "",
+  "pdfExportImageTessDataDir": ""
+}
